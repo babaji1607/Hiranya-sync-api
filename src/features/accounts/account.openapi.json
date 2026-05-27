@@ -1,0 +1,166 @@
+{
+  "openapi": "3.0.0",
+  "paths": {
+    "/api/v1/accounts": {
+      "get": {
+        "summary": "List all Ledgers (Accounts)",
+        "tags": ["Accounts"],
+        "responses": {
+          "200": {
+            "description": "A list of Ledgers",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": { "type": "boolean" },
+                    "data": { "type": "array", "items": { "$ref": "#/components/schemas/Ledger" } }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/accounts/groups": {
+      "get": {
+        "summary": "List all Account Groups",
+        "tags": ["Accounts"],
+        "responses": {
+          "200": {
+            "description": "A list of Account Groups",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": { "type": "boolean" },
+                    "data": { "type": "array", "items": { "$ref": "#/components/schemas/AccountGroup" } }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/accounts/{id}": {
+      "get": {
+        "summary": "Get Ledger by ID",
+        "tags": ["Accounts"],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The requested Ledger with party details",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": { "type": "boolean" },
+                    "data": { "$ref": "#/components/schemas/LedgerWithDetails" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/accounts/{id}/history": {
+      "get": {
+        "summary": "Get Account Ledger (History with Running Balances)",
+        "tags": ["Accounts"],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "dateFrom",
+            "in": "query",
+            "schema": { "type": "string", "format": "date" }
+          },
+          {
+            "name": "dateTo",
+            "in": "query",
+            "schema": { "type": "string", "format": "date" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Transaction history with running balances",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": { "type": "boolean" },
+                    "data": { "type": "array", "items": { "$ref": "#/components/schemas/LedgerEntry" } }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Ledger": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "groupId": { "type": "string" },
+          "openingBalance": { "type": "number" },
+          "balanceType": { "type": "string", "enum": ["Dr", "Cr"] }
+        }
+      },
+      "AccountGroup": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "parentId": { "type": "string", "nullable": true },
+          "nature": { "type": "string" }
+        }
+      },
+      "LedgerWithDetails": {
+        "allOf": [
+          { "$ref": "#/components/schemas/Ledger" },
+          {
+            "type": "object",
+            "properties": {
+              "details": { "type": "object", "nullable": true }
+            }
+          }
+        ]
+      },
+      "LedgerEntry": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "date": { "type": "string" },
+          "voucherType": { "type": "string" },
+          "narration": { "type": "string" },
+          "debit": { "type": "number" },
+          "credit": { "type": "number" },
+          "balance": { "type": "number" },
+          "balanceType": { "type": "string" }
+        }
+      }
+    }
+  }
+}

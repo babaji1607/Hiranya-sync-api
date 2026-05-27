@@ -1,0 +1,59 @@
+{
+  "openapi": "3.0.0",
+  "paths": {
+    "/api/v1/sales-invoices": {
+      "get": {
+        "summary": "List all SalesInvoices",
+        "tags": ["SalesInvoices"],
+        "responses": {
+          "200": {
+            "description": "A list of SalesInvoices",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/Sales_invoice" }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sales-invoices/{id}": {
+      "get": {
+        "summary": "Get SalesInvoices by ID",
+        "tags": ["SalesInvoices"],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The requested SalesInvoices",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Sales_invoice" }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Sales_invoice": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "createdAt": { "type": "string", "format": "date-time" }
+        }
+      }
+    }
+  }
+}
